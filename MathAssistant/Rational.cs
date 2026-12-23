@@ -10,10 +10,12 @@ namespace MathNumbers
     [Serializable]
     public struct Rational : IEquatable<Rational>
     {
+        #region Properties
+
         /// <summary>
         /// Gets or sets the numerator of the rational number.
         /// </summary>
-        public int Numerator;
+        public int Numerator { get; set; }
 
         private int _denominator;
 
@@ -27,7 +29,7 @@ namespace MathNumbers
 
             set
             {
-                if (value == 0m)
+                if (value == 0)
                     throw new DivideByZeroException("A zero denominator is undefined.");
 
                 _denominator = value;
@@ -54,6 +56,10 @@ namespace MathNumbers
             }
         }
 
+        #endregion
+
+        #region Static Fields
+
         /// <summary>
         /// Represents the rational number zero (0/1).
         /// </summary>
@@ -63,6 +69,8 @@ namespace MathNumbers
         /// Represents the rational number one (1/1).
         /// </summary>
         public static readonly Rational One = new Rational(1, 1);
+
+        #endregion
 
         #region Constructors
 
@@ -197,12 +205,13 @@ namespace MathNumbers
         }
 
         /// <summary>
-        /// Calculates the greatest common divisor (GCD) of two (long) integers
+        /// Calculates the greatest common divisor (GCD)
+        /// of two non-negative long integers
         /// using the Euclidean algorithm.
         /// </summary>
-        /// <param name="a">The first (long) integer.</param>
-        /// <param name="b">The second (long) integer.</param>
-        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
+        /// <param name="a">The first non-negative integer.</param>
+        /// <param name="b">The second non-negative integer.</param>
+        /// <returns>The greatest common divisor of the inputs.</returns>
 
         private static long GCD(long a, long b)
         {
@@ -297,12 +306,11 @@ namespace MathNumbers
         }
 
         /// <summary>
-        /// Determines whether two rational numbers represent different values.
-        /// Comparison is performed using their decimal representations.
+        /// Determines whether two rational numbers represent different mathematical values.
         /// </summary>
         public static bool operator !=(Rational a, Rational b)
         {
-            return a.Value != b.Value;
+            return !(a == b);
         }
 
         /// <summary>
@@ -343,6 +351,8 @@ namespace MathNumbers
 
         #endregion
 
+        #region Equality and Hashing
+
         /// <summary>
         /// Determines whether this instance is equal to another Rational instance.
         /// </summary>
@@ -354,7 +364,7 @@ namespace MathNumbers
         /// <summary>
         /// Determines whether this instance is equal to the specified object.
         /// </summary>
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             return obj is Rational other && this == other;
         }
@@ -390,7 +400,9 @@ namespace MathNumbers
             return HashCode.Combine(numerator, denominator);
         }
 
-        #region IFormattable Implementation
+        #endregion
+
+        #region Formatting and Conversion
 
         /// <summary>
         /// Returns the rational number as a string in numerator/denominator format.
