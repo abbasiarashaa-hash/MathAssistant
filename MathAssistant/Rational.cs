@@ -123,6 +123,28 @@ namespace MathNumbers
         }
 
         /// <summary>
+        /// Calculates the greatest common divisor (GCD) of two (long) integers
+        /// using the Euclidean algorithm.
+        /// </summary>
+        /// <param name="a">The first (long) integer.</param>
+        /// <param name="b">The second (long) integer.</param>
+        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
+
+        private static long GCD(long a, long b)
+        {
+            while (b != 0)
+            {
+                long remainder = a % b;
+
+                a = b;
+                b = remainder;
+            }
+
+            return a;
+        }
+
+
+        /// <summary>
         /// Converts a floating-point number into a rational number
         /// by rounding it to the specified number of decimal places.
         /// </summary>
@@ -248,25 +270,30 @@ namespace MathNumbers
         }
 
         /// <summary>
-        /// Determines whether two rational numbers represent the same value.
-        /// Cross multiplication avoids decimal conversion.
+        /// Determines whether two rational numbers represent the same mathematical value.
         /// </summary>
-        /// <summary>
-        /// Determines whether two rational numbers represent the same value.
-        /// Comparison is performed using their decimal representations.
-        /// </summary>
+        /// <remarks>
+        /// Equality is determined by exact cross multiplication,
+        /// without converting the values to decimal.
+        /// </remarks>
         public static bool operator ==(Rational a, Rational b)
         {
-            return a.Value == b.Value;
+            if (a.Denominator == 0 || b.Denominator == 0)
+            {
+                return a.Numerator == b.Numerator &&
+                       a.Denominator == b.Denominator;
+            }
+
+            return (long)a.Numerator * b.Denominator ==
+                   (long)b.Numerator * a.Denominator;
         }
 
         /// <summary>
-        /// Determines whether two rational numbers represent different values.
-        /// Comparison is performed using their decimal representations.
+        /// Determines whether two rational numbers represent different mathematical values.
         /// </summary>
         public static bool operator !=(Rational a, Rational b)
         {
-            return a.Value != b.Value;
+            return !(a == b);
         }
 
         /// <summary>
@@ -322,11 +349,34 @@ namespace MathNumbers
         }
 
         /// <summary>
-        /// Returns a hash code based on the numerator and denominator.
+        /// Returns a hash code based on the normalized value
+        /// of this rational number.
         /// </summary>
         public override int GetHashCode()
         {
-            return HashCode.Combine(Numerator, _denominator);
+            if (Denominator == 0)
+                return HashCode.Combine(Numerator, Denominator);
+
+            long numerator = Numerator;
+            long denominator = Denominator;
+
+            // Normalize the sign.
+            if (denominator < 0)
+            {
+                numerator = -numerator;
+                denominator = -denominator;
+            }
+
+            // Reduce the fraction.
+            long gcd = GCD(
+                Math.Abs(numerator),
+                denominator
+            );
+
+            numerator /= gcd;
+            denominator /= gcd;
+
+            return HashCode.Combine(numerator, denominator);
         }
 
         /// <summary>
