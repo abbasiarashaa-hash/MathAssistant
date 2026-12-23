@@ -64,6 +64,7 @@ namespace MathNumbers
         /// </summary>
         public static readonly Rational One = new Rational(1, 1);
 
+        #region Constructors
 
         /// <summary>
         /// Initializes a new rational number using the specified numerator and denominator.
@@ -96,53 +97,6 @@ namespace MathNumbers
             this.Numerator = numerator / gcd;
             this._denominator = denominator / gcd;
         }
-
-        /// <summary>
-        /// Calculates the greatest common divisor (GCD) of two integers
-        /// using the Euclidean algorithm.
-        /// </summary>
-        /// <param name="a">The first integer.</param>
-        /// <param name="b">The second integer.</param>
-        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
-        private static int GCD(int a, int b)
-        {
-            // Use long to safely handle the absolute value of int.MinValue.
-            long x = Math.Abs((long)a);
-            long y = Math.Abs((long)b);
-
-            // Repeatedly replace the pair with (y, x % y)
-            // until the remainder becomes zero.
-            while (y != 0)
-            {
-                long remainder = x % y;
-                x = y;
-                y = remainder;
-            }
-
-            return checked((int)x);
-        }
-
-        /// <summary>
-        /// Calculates the greatest common divisor (GCD) of two (long) integers
-        /// using the Euclidean algorithm.
-        /// </summary>
-        /// <param name="a">The first (long) integer.</param>
-        /// <param name="b">The second (long) integer.</param>
-        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
-
-        private static long GCD(long a, long b)
-        {
-            while (b != 0)
-            {
-                long remainder = a % b;
-
-                a = b;
-                b = remainder;
-            }
-
-            return a;
-        }
-
 
         /// <summary>
         /// Converts a floating-point number into a rational number
@@ -212,6 +166,60 @@ namespace MathNumbers
 
             return new Rational(checked((int)numerator), denominator);
         }
+
+        #endregion
+
+        #region Private Helper Methods
+
+        /// <summary>
+        /// Calculates the greatest common divisor (GCD) of two integers
+        /// using the Euclidean algorithm.
+        /// </summary>
+        /// <param name="a">The first integer.</param>
+        /// <param name="b">The second integer.</param>
+        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
+        private static int GCD(int a, int b)
+        {
+            // Use long to safely handle the absolute value of int.MinValue.
+            long x = Math.Abs((long)a);
+            long y = Math.Abs((long)b);
+
+            // Repeatedly replace the pair with (y, x % y)
+            // until the remainder becomes zero.
+            while (y != 0)
+            {
+                long remainder = x % y;
+                x = y;
+                y = remainder;
+            }
+
+            return checked((int)x);
+        }
+
+        /// <summary>
+        /// Calculates the greatest common divisor (GCD) of two (long) integers
+        /// using the Euclidean algorithm.
+        /// </summary>
+        /// <param name="a">The first (long) integer.</param>
+        /// <param name="b">The second (long) integer.</param>
+        /// <returns>The greatest common divisor of the absolute values of the inputs.</returns>
+
+        private static long GCD(long a, long b)
+        {
+            while (b != 0)
+            {
+                long remainder = a % b;
+
+                a = b;
+                b = remainder;
+            }
+
+            return a;
+        }
+
+        #endregion
+
+        #region Operator Overloads
 
         /// <summary>
         /// Multiplies two rational numbers.
@@ -289,11 +297,12 @@ namespace MathNumbers
         }
 
         /// <summary>
-        /// Determines whether two rational numbers represent different mathematical values.
+        /// Determines whether two rational numbers represent different values.
+        /// Comparison is performed using their decimal representations.
         /// </summary>
         public static bool operator !=(Rational a, Rational b)
         {
-            return !(a == b);
+            return a.Value != b.Value;
         }
 
         /// <summary>
@@ -331,6 +340,8 @@ namespace MathNumbers
         {
             return a.Value <= b.Value;
         }
+
+        #endregion
 
         /// <summary>
         /// Determines whether this instance is equal to another Rational instance.
@@ -379,6 +390,8 @@ namespace MathNumbers
             return HashCode.Combine(numerator, denominator);
         }
 
+        #region IFormattable Implementation
+
         /// <summary>
         /// Returns the rational number as a string in numerator/denominator format.
         /// </summary>
@@ -394,5 +407,7 @@ namespace MathNumbers
         {
             return new Fraction(Numerator, _denominator);
         }
+
+        #endregion
     }
 }
