@@ -45,10 +45,10 @@ namespace MathNumbers
         {
             get
             {
-                if (_denominator == 0)
+                if (Denominator == 0m)
                     throw new DivideByZeroException();
 
-                return Numerator / _denominator;
+                return Numerator / Denominator;
             }
         }
 
@@ -65,8 +65,60 @@ namespace MathNumbers
                 if (Numerator == 0)
                     throw new DivideByZeroException();
 
-                return new Fraction(_denominator, Numerator);
+                return new Fraction(Denominator, Numerator);
             }
+        }
+
+        /// <summary>
+        /// Returns a new fraction representing the same value in its simplified form.
+        /// This instance is not modified.
+        /// </summary>
+        /// <returns>A new, simplified fraction.</returns>
+        /// <exception cref="DivideByZeroException">
+        /// Thrown when the denominator is zero.
+        /// </exception>
+        public readonly Fraction GetSimplified()
+        {
+            // A default(Fraction) can have a zero denominator.
+            if (Denominator == 0m)
+                throw new DivideByZeroException("A zero denominator is undefined.");
+
+            // Every zero fraction has the canonical simplified form 0/1.
+            if (Numerator == 0m)
+                return new Fraction(0m, 1m);
+
+            decimal divisor = GreatestCommonDivisor(Numerator, Denominator);
+            decimal numerator = Numerator / divisor;
+            decimal denominator = Denominator / divisor;
+
+            // Keep the denominator positive when the decimal range allows it.
+            // decimal.MinValue has no positive counterpart representable by decimal.
+            if (denominator < 0m &&
+                denominator != decimal.MinValue &&
+                numerator != decimal.MinValue)
+            {
+                numerator = -numerator;
+                denominator = -denominator;
+            }
+
+            return new Fraction(numerator, denominator);
+        }
+
+        /// <summary>
+        /// Finds the greatest common divisor using the Euclidean algorithm.
+        /// The returned divisor can be negative only when its positive magnitude
+        /// cannot be represented by decimal (decimal.MinValue).
+        /// </summary>
+        private static decimal GreatestCommonDivisor(decimal a, decimal b)
+        {
+            while (b != 0m)
+            {
+                decimal remainder = a % b;
+                a = b;
+                b = remainder;
+            }
+
+            return a < 0m && a != decimal.MinValue ? -a : a;
         }
 
         /// <summary>
@@ -95,6 +147,7 @@ namespace MathNumbers
                 throw new DivideByZeroException("A zero denominator is undefined.");
 
             Numerator = numerator;
+            // The denominator was validated above; initialize its backing field.
             _denominator = denominator;
         }
 
@@ -119,6 +172,7 @@ namespace MathNumbers
                 throw new DivideByZeroException("A zero denominator is undefined.");
 
             Numerator = (decimal)numerator;
+            // The denominator was validated above; initialize its backing field.
             _denominator = denominator;
         }
 
@@ -128,8 +182,8 @@ namespace MathNumbers
         /// </summary>
         public static Fraction operator +(Fraction a, Fraction b)
         {
-            decimal numerator = a.Numerator * b._denominator + b.Numerator * a._denominator;
-            decimal denominator = a._denominator * b._denominator;
+            decimal numerator = a.Numerator * b.Denominator + b.Numerator * a.Denominator;
+            decimal denominator = a.Denominator * b.Denominator;
 
             return new Fraction(numerator, denominator);
         }
@@ -169,7 +223,7 @@ namespace MathNumbers
         /// </summary>
         public static Fraction operator -(Fraction a)
         {
-            return new Fraction(-a.Numerator, a._denominator);
+            return new Fraction(-a.Numerator, a.Denominator);
         }
 
         /// <summary>
@@ -179,7 +233,7 @@ namespace MathNumbers
         public static Fraction operator *(Fraction a, Fraction b)
         {
             decimal numerator = a.Numerator * b.Numerator;
-            decimal denominator = a._denominator * b._denominator;
+            decimal denominator = a.Denominator * b.Denominator;
 
             return new Fraction(numerator, denominator);
         }
@@ -305,7 +359,7 @@ namespace MathNumbers
         /// </summary>
         public override string ToString()
         {
-            return $"{Numerator}/{_denominator}";
+            return $"{Numerator}/{Denominator}";
         }
     }
 }
