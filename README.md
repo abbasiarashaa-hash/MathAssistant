@@ -2,7 +2,7 @@
 
 The Fraction struct supports the following comparison operators:
 
-- `==` Equal
+- `==` Checks whether two fractions are equal.
 - `!=` Not equal
 - `>` Greater than
 - `<` Less than
