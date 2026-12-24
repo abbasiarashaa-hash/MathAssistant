@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="MathAssistant/MathAssistant.csproj" />
+  <Project Path="Test for Lib/Test for Lib.csproj" Id="efbfdcd6-3d34-4583-a2ab-e0a138f2f8f4" />
 </Solution>
