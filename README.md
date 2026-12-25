@@ -193,6 +193,18 @@ To run the tests from the solution directory:
 dotnet test
 ```
 
+## Continuous Integration
+
+This project uses GitHub Actions for continuous integration.
+
+On every push and pull request targeting the `master` branch, the workflow automatically:
+
+- Restores project dependencies.
+- Builds the solution in Release configuration.
+- Runs the automated unit tests.
+
+The build and test results are displayed directly on GitHub, helping ensure that changes do not break existing functionality.
+
 ## Project Structure
 
 ```text
