@@ -1,9 +1,49 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<!-- Build Configuration -->
 		<TargetFramework>netstandard2.1</TargetFramework>
 		<LangVersion>9.0</LangVersion>
 		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+		<!-- Package Identity -->
+		<PackageId>BBG.Tec.MathAssistant</PackageId>
+		<Version>0.1.0</Version>
+		<Authors>BBG.Tec</Authors>
+		<Company>BBG.Tec</Company>
+		<Copyright>Copyright (c) 2026 Arash Abbasi. Developed under the BBG.Tec brand.</Copyright>
+
+		<!-- Package Description -->
+		<Description>
+			A .NET Standard library providing custom Fraction and Rational
+			structs for arithmetic, comparisons, equality, and simplification.
+		</Description>
+
+		<!-- License -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+		<!-- Project Links -->
+		<PackageProjectUrl>https://github.com/abbasiarashaa-hash/MathAssistant</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/abbasiarashaa-hash/MathAssistant</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+
+		<!-- Package README -->
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+
+		<!-- Tags -->
+		<PackageTags>math;fraction;fractions;rational;rational-numbers;arithmetic;mathematics</PackageTags>
+
+		<!-- Release Notes -->
+		<PackageReleaseNotes>
+			Initial NuGet release. Includes Fraction and Rational structs,
+			arithmetic and comparison operators, and explicit simplification.
+		</PackageReleaseNotes>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\LICENSE" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 </Project>
