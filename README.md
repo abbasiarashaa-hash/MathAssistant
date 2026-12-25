@@ -1,5 +1,7 @@
 # MathAssistant
 
+![.NET CI](https://github.com/abbasiarashaa-hash/MathAssistant/actions/workflows/dotnet.yml/badge.svg?branch=master)
+
 A C# library focused on mathematical operations and fractional numbers, featuring custom `Fraction` and `Rational` structs.
 
 ## Overview
