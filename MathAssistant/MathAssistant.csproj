@@ -8,11 +8,10 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 
 		<!-- Package Identity -->
-		<PackageId>BBG.Tec.MathAssistant</PackageId>
+		<PackageId>ArashAbbasi.MathAssistant</PackageId>
 		<Version>0.1.0</Version>
-		<Authors>BBG.Tec</Authors>
-		<Company>BBG.Tec</Company>
-		<Copyright>Copyright (c) 2026 Arash Abbasi. Developed under the BBG.Tec brand.</Copyright>
+		<Authors>Arash Abbasi</Authors>
+		<Copyright>Copyright (c) 2026 Arash Abbasi.</Copyright>
 
 		<!-- Package Description -->
 		<Description>
